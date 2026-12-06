@@ -534,7 +534,8 @@ R.export = (sec) => {
   const g = document.createElement('div'); g.className = 'grid'; sec.appendChild(g);
   // 관세청 열흘 단위 수출입 현황(잠정치) — 매월 11일·21일 발표. 진행 중인 달의 가장 빠른 공식 수치라 맨 위에 둔다
   const FL = DATA.flash, MO0 = ((DATA.motie && DATA.motie.months) || [])[0];
-  if (FL && FL.export) {
+  // 같은 달(또는 더 이른 달) 산업통상부 월전체가 이미 들어왔으면 열흘 속보는 지난 자료라 카드를 숨긴다
+  if (FL && FL.export && !(MO0 && MO0.month >= FL.month)) {
     const B$ = (v, d = 1) => `$${fmt(v / 1000, d)}<small>B</small>`;
     const semiPrev = FL.semi.amt / (1 + FL.semi.yoy / 100);
     const exNow = FL.export.amt - FL.semi.amt, exPrev = FL.export.prevYear - semiPrev, exYoy = (exNow / exPrev - 1) * 100;
